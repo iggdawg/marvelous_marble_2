@@ -13,9 +13,10 @@ An authentic, modern recreation of the iconic **Google Pixel "Marvelous Marble" 
 ### 🌐 True 3D Spherical Earth & Color Science
 - **Pixel Color Grading**: Authentic oceanic sapphire blues, vibrant continental biomes, and warm desert ochres matching Google's original live wallpaper aesthetics.
 - **Dynamic Day / Night Terminator**: Smooth astronomical day/night boundary with golden hour twilight scatter and vibrant night city illumination on continental landmasses.
-- **Rayleigh Atmospheric Scattering**: Multi-layered glowing atmospheric limb with forward solar glare and sunset reddening along the terminator.
+- **Rayleigh Atmospheric Scattering**: Multi-layered glowing atmospheric limb with forward solar glare and sunset reddening along the terminator rendered in true world space.
 
 ### ☁️ Satellite Weather & Cloud Simulation
+- **Permanent Cloud-and-Shadow 1:1 Synchronization**: 3D cloud spheres and ground shadow projections are permanently locked in 1:1 spatial registration, preventing spatial drift or ghost shadows over long wallpaper runtimes.
 - **Live NASA GIBS Integration**: Fetches high-resolution global composite imagery from NASA GIBS (VIIRS Corrected Reflectance).
 - **Orbital Swath Gap Inpainting**: Automatic detection and interpolation of satellite telemetry scan gaps (black slits) to produce seamless global cloud maps.
 - **Dynamic Cloud Shadows**: Realistic directional soft shadows cast by cloud layers onto land and ocean surfaces calculated from the local subsolar vector.
@@ -27,23 +28,30 @@ An authentic, modern recreation of the iconic **Google Pixel "Marvelous Marble" 
 
 ### ⚡ Global Thunderstorm & Lightning Simulation
 - **Geographic Storm Hotspots**: Stochastic lightning spawning weighted across real-world convective centers (Congo Basin, Lake Maracaibo, Amazon Basin, Tornado Alley, Maritime Continent).
-- **Multi-Pulse Flashes**: Realistic micro-scale ground and intra-cloud illumination pulses with smooth exponential decay.
+- **Multi-Pulse Flashes**: Realistic micro-scale ground and intra-cloud illumination pulses with high-contrast night-side visibility and smooth exponential decay.
 
-### ☀️ Real-Time Solar Mechanics & Ephemeris
-- **Real-Time Sun Positioning**: Computes exact subsolar latitude, longitude, and solar declination from current UTC time and Julian date.
+### ☀️ Real-Time Solar Mechanics & Orbital Motion
+- **Time-of-Day Orbital Motion (With Toggle)**:
+  - When enabled, Earth shifts along a 24-hour diurnal arc: rising higher at solar noon ($Y \approx -0.3$), gliding to the sides at dawn/dusk ($X \approx \pm 1.8$), and resting in the lower third at midnight ($Y \approx -3.3$) to open up starry deep space across the top of your screen.
+  - When disabled, Earth locks to a balanced mid-lower baseline ($Y = -1.8$) with interactive home screen swipe parallax.
+- **23.4° Axial Tilt (With Toggle)**: Easily toggle between true astronomical obliquity ($23.44^\circ$) and upright orientation ($0.0^\circ$).
 - **Solar Scrubber / Time Machine**: Scrub through any hour of the day (00:00–24:00) to observe sunrise, noon, and sunset at any location.
-- **Axial Tilt**: Realistic 23.44° Earth obliquity simulation.
+
+### 🔍 Camera Framing & Zoom Range (`0.25x` to `2.0x`)
+- **Unconstrained Camera Zoom**:
+  - **`0.25x` (Deep Cosmos)**: Ultra-wide deep space view framing Earth as a delicate blue marble in the cosmos.
+  - **`0.5x` (Deep Space)**: Wide cosmic planetary perspective.
+  - **`0.75x` (Wide Planetary)**: Panoramic view balancing the globe and atmospheric rim.
+  - **`1.0x` (Pixel Fit)**: Default authentic Pixel live wallpaper framing (~45–50% screen width).
+  - **`1.4x` (Medium)**: Prominent view highlighting global storm fronts.
+  - **`1.8x` (Continental Close)**: Detailed close-up view of regional topography and coastlines.
 
 ### 📱 Android Live Wallpaper Integration
 - **Native WallpaperService**: Hardware-accelerated presentation layer (`MarvelousMarbleWallpaperService.kt`).
 - **Home Screen Swipe Parallax**: Smooth interactive Earth rotation responding to page swipes across home screen pages.
 - **Shared Settings Sync**: Instant background synchronization between the companion configurator app and the live wallpaper via `SharedPreferences`.
+- **Material 3 / Pixel Theming**: Full support for Material 3 Adaptive Icons, Android 13+ Monochrome Themed Icons, and Android Core Splash Screen API.
 - **Prebuilt APK**: Ready-to-install standalone APK (`MarvelousMarble.apk`).
-
-### 🎨 Material You Companion UI & Pixel Frame Preview
-- **Interactive Control Panel**: Adjust spin speed (0x static up to 40x cinematic), cloud presets, lightning frequency, zoom, and orientation.
-- **City & GPS Orientation**: Instantly center and smoothly rotate the globe to your physical GPS position or major international capitals.
-- **Pixel Phone Mockup**: In-browser toggleable Pixel frame preview mode.
 
 ---
 
@@ -86,10 +94,9 @@ marvelous_marble_2/
 
 ### Option 1: Run Locally in the Browser
 
-You can serve the project using the included lightweight Python server or any static HTTP server:
+You can serve the project using the included Python server:
 
 ```bash
-# Using Python
 python server.py
 ```
 
@@ -102,7 +109,7 @@ Then open your browser at **`http://localhost:8000`**.
    adb install MarvelousMarble.apk
    ```
 2. Open the **Marvelous Marble** app from your app drawer.
-3. Configure your desired cloud preset, rotation speed, or location.
+3. Configure your desired cloud preset, zoom level, axial tilt, or location.
 4. Tap **"Set as Live Wallpaper"** and apply to Home screen or Home & Lock screen.
 
 ---
@@ -112,23 +119,13 @@ Then open your browser at **`http://localhost:8000`**.
 | Action | Control |
 | :--- | :--- |
 | **Rotate Globe** | Click & drag (Web) / Touch drag / Home screen swipe (Live Wallpaper) |
-| **Zoom In / Out** | Mouse scroll wheel / Pinch-to-zoom |
+| **Zoom In / Out** | Slider (0.25x – 2.0x) / Quick preset chips / Scroll wheel |
 | **Center on GPS** | Tap **"Location & Cloud Sync"** in the control panel |
+| **Toggle Axial Tilt** | Toggle **"23.4° Axial Tilt"** in the camera section |
+| **Toggle Orbital Motion** | Toggle **"Time-of-Day Orbital Motion"** in the lighting section |
 | **Toggle Pixel Frame** | Tap **"Pixel View"** in the top bar |
 | **Immersive Mode** | Tap **"Full Wallpaper"** to hide the UI |
 | **Time Scrubbing** | Toggle Solar Mode to *Manual* and slide 0h–24h |
-
----
-
-## ⚙️ Configuration & Settings
-
-The engine provides fine-grained controls exposed via `ControlPanel` and programmatically via `window.earthEngine`:
-
-- **Earth Spin Speed**: From `0x` (locked to solar real-time) to `40x` (cinematic rotation).
-- **Sun Illumination**: `Real-time UTC Ephemeris` or `Manual Solar Hour (0-24)`.
-- **Cloud Layer Source**: NASA VIIRS Live Fetch, 4K High-Res Mosaic, Cyclone Storm, or Procedural Noise.
-- **Axial Tilt**: Toggle Earth's 23.44° obliquity.
-- **Lightning Activity**: Adjust storm flash rate or toggle off.
 
 ---
 
