@@ -697,7 +697,6 @@ export class EarthEngine {
       this.wallpaperOffset = THREE.MathUtils.lerp(this.wallpaperOffset, this.targetWallpaperOffset, 0.12);
       const deltaOffset = this.wallpaperOffset - this.lastAppliedWallpaperOffset;
       this.earthGroup.rotation.y -= deltaOffset;
-      this.cloudMesh.rotation.y -= deltaOffset * 0.06;
       this.lastAppliedWallpaperOffset = this.wallpaperOffset;
     }
 
@@ -720,7 +719,6 @@ export class EarthEngine {
     } else if (this.isSpinning && this.spinSpeed > 0) {
       const rotationStep = this.baseRotationSpeed * (this.spinSpeed * 150.0);
       this.earthGroup.rotation.y += rotationStep;
-      this.cloudMesh.rotation.y += rotationStep * 0.06;
     }
 
     if (this.sunMode === 'realtime') {
