@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Marvelous Marble - Pixel Live Wallpaper</title>
+  <meta name="description" content="Authentic recreation of the iconic Google Pixel 'Marvelous Marble' live wallpaper with true spherical Earth rendering, dynamic satellite clouds, atmospheric physics, and interactive controls.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D WebGL Canvas Layer -->
+  <main id="canvasContainer" role="region" aria-label="3D Earth Live Wallpaper Canvas"></main>
+
+  <!-- Animated Launch Splash Screen -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-content">
+      <div class="splash-emblem-container">
+        <img src="./assets/icons/icon-512.png" alt="Marvelous Marble" class="splash-emblem" />
+        <div class="splash-glow-ring"></div>
+      </div>
+      <h1 class="splash-title">Marvelous Marble</h1>
+      <p class="splash-subtitle">PIXEL LIVE EARTH</p>
+      <div class="splash-loader-bar"><div class="splash-loader-progress"></div></div>
+    </div>
+  </div>
+
+  <!-- UI & Controls Overlay Layer -->
+  <div id="uiContainer"></div>
+
+  <!-- Application Bootstrap -->
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
